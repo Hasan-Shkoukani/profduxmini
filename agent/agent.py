@@ -28,7 +28,7 @@ llm = ChatOpenAI(
 )
 
 llm_with_tools = llm.bind_tools(tools)
-tool_node = ToolNode(tools)
+tool_node = ToolNode(tools, handle_tool_errors=True)  # report tool failures to the model instead of crashing the call
 
 def assistant(state: AgentState):
     messages = state["messages"]
